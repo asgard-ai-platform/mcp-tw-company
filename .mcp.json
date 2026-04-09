@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "{service}": {
+    "tw-company": {
       "command": "uv",
-      "args": ["run", "mcp-service"],
+      "args": ["run", "mcp-tw-company"],
       "cwd": "${PWD}",
       "env": {
         "PYTHONPATH": "${PWD}",
