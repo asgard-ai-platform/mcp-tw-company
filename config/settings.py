@@ -1,14 +1,11 @@
-import os
+"""Configuration for the Taiwan company registry open data API."""
 
 # =============================================================================
-# TODO: Update these values for your service
+# Service configuration
 # =============================================================================
 
 # API base URL
-BASE_URL = "https://api.example.com"
-
-# API version prefix
-API_VERSION = "v1"
+BASE_URL = "https://data.gcis.nat.gov.tw"
 
 # Default pagination size
 DEFAULT_PER_PAGE = 50
@@ -28,7 +25,7 @@ DEFAULT_PER_PAGE = 50
 # For no auth (public APIs):
 # from auth.none import get_auth_headers
 
-from auth.bearer import get_auth_headers  # TODO: change to your auth module
+from auth.none import get_auth_headers
 
 # =============================================================================
 # Endpoint map — define your API endpoints here
@@ -44,8 +41,7 @@ from auth.bearer import get_auth_headers  # TODO: change to your auth module
 #   }
 
 ENDPOINTS = {
-    "list_items": f"/{API_VERSION}/items",
-    "get_item": f"/{API_VERSION}/items/{{item_id}}",
+    "company_registration_basic_info": "/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6",
 }
 
 
