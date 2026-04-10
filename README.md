@@ -1,6 +1,6 @@
-# MCP Server Template
+# MCP Taiwan Company Registry
 
-A reusable template for building [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) servers that expose AI-callable tools. Part of the [Asgard AI Platform](https://github.com/asgard-ai-platform) open-source ecosystem.
+An MCP server for Taiwan company registry open data, exposing AI-callable tools over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/).
 
 [繁體中文](README.zh-TW.md)
 
@@ -8,20 +8,13 @@ A reusable template for building [Model Context Protocol (MCP)](https://modelcon
 
 - **stdio JSON-RPC 2.0** — Standard MCP transport protocol
 - **`@mcp.tool()` decorator** — Pydantic-typed tool registration
-- **Pluggable connectors** — REST, RSS, Scraper, MQTT, GraphQL
-- **Pluggable auth** — Bearer token, API key, OAuth 2.0, No auth
+- **REST connector** — Retry support for public API requests
+- **No-auth public API access** — Uses the GCIS open data endpoint directly
 - **E2E testing** — Live API test runner
-- **Claude Code integration** — `.mcp.json` auto-discovery + `CLAUDE.md`
 
-## How to Use This Template
+## Available Tool
 
-1. Click **"Use this template"** on GitHub (or fork this repo)
-2. Rename to `mcp-{your-service}` (e.g., `mcp-ecpay`)
-3. Run init script (see below)
-4. **Choose your connector** — keep the one you need in `connectors/`, delete the rest
-5. **Choose your auth** — keep the one you need in `auth/`, delete the rest
-6. **Configure** — update `config/settings.py` with your API endpoints
-7. **Build tools** — replace `tools/sample_tools.py` with your real tools
+- `get_company_registration_basic_info` — Query company registration basic info by unified business number
 
 ## Quick Start
 
@@ -32,15 +25,11 @@ uv run --no-project python scripts/init.py
 # Setup
 uv sync
 
-# Configure credentials
-cp .env.example .env
-# Edit .env with your API credentials
-
 # Test connection
-uv run --env-file .env python scripts/auth/test_connection.py
+uv run python scripts/auth/test_connection.py
 
 # Run server
-uv run --env-file .env python mcp_server.py
+uv run python mcp_server.py
 ```
 
 ## Project Structure
@@ -49,42 +38,16 @@ uv run --env-file .env python mcp_server.py
 mcp-tw-company/
 ├── app.py                  # MCPServer singleton
 ├── mcp_server.py           # Entry point (stdio transport)
-├── config/settings.py      # API endpoints, URL builder, auth delegation
-├── connectors/             # Data source connectors (pick one)
-│   ├── rest_client.py      #   HTTP REST with retry + pagination
-│   ├── rss_client.py       #   RSS/Atom feed parser
-│   ├── scraper_client.py   #   Web scraper with BeautifulSoup
-│   ├── mqtt_client.py      #   MQTT for IoT/industrial
-│   └── graphql_client.py   #   GraphQL with relay pagination
-├── auth/                   # Authentication modules (pick one)
-│   ├── bearer.py           #   Bearer token
-│   ├── api_key.py          #   API key (header or query param)
-│   ├── oauth2.py           #   OAuth 2.0 client credentials
-│   └── none.py             #   No auth (public APIs)
+├── config/settings.py      # API endpoints, URL builder, request headers
+├── connectors/
+│   └── rest_client.py      #   HTTP REST with retry + pagination
+├── auth/
+│   └── none.py             #   No auth (public API)
 ├── tools/                  # Your MCP tools
-│   └── sample_tools.py     #   Example tools (replace these)
+│   └── company_registry_tools.py
 ├── tests/test_all_tools.py # E2E test runner
 └── scripts/auth/test_connection.py
 ```
-
-## Connectors
-
-| Connector | Use Case | Extra Dependencies |
-|-----------|----------|-------------------|
-| `rest_client.py` | REST APIs (majority of services) | None (uses `requests`) |
-| `rss_client.py` | RSS/Atom feeds (news, blogs) | `feedparser` |
-| `scraper_client.py` | Web scraping (forums, public pages) | `beautifulsoup4` |
-| `mqtt_client.py` | IoT/Industrial (MQTT brokers) | `paho-mqtt` |
-| `graphql_client.py` | GraphQL APIs (Meta, etc.) | None (uses `requests`) |
-
-## Auth Modules
-
-| Module | Pattern | Env Variables |
-|--------|---------|---------------|
-| `bearer.py` | `Authorization: Bearer <token>` | `SERVICE_API_TOKEN` |
-| `api_key.py` | Header or query param | `SERVICE_API_KEY` |
-| `oauth2.py` | Client credentials + auto-refresh | `SERVICE_CLIENT_ID`, `SERVICE_CLIENT_SECRET` |
-| `none.py` | No authentication | (none) |
 
 ## Adding a Tool
 
@@ -104,7 +67,7 @@ def get_order(
 ## Testing
 
 ```bash
-uv run python scripts/auth/test_connection.py   # Validate credentials
+uv run python scripts/auth/test_connection.py   # Validate API connectivity
 uv run python tests/test_all_tools.py           # Run all tool E2E tests
 ```
 
@@ -112,6 +75,6 @@ uv run python tests/test_all_tools.py           # Run all tool E2E tests
 
 MIT License — see [LICENSE](LICENSE) for details.
 
-## Part of the Asgard Ecosystem
+## Data Source
 
-This template powers 63+ MCP servers connecting AI to real-world services across e-commerce, finance, government data, IoT, social media, and more. See the full [Asgard AI Platform](https://github.com/asgard-ai-platform).
+This project currently uses the Ministry of Economic Affairs GCIS open data endpoint for company registration basic information.
