@@ -26,7 +26,8 @@ from auth.none import get_auth_headers
 #   }
 
 ENDPOINTS = {
-    "company_registration_profile": "/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6",
+    "company_registration_master": "/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6",
+    "company_registration_with_business_items": "/od/data/api/236EE382-4942-41A9-BD03-CA0709025E7C",
     "business_registration_profile": "/od/data/api/7E6AFA72-AD6A-46D3-8681-ED77951D912D",
     "business_registration_items": "/od/data/api/426D5542-5F05-43EB-83F9-F1300F14E1F1",
     "company_directors_by_number": "/od/data/api/4E5F7653-1B91-4DDC-99D5-468530FAE396",
