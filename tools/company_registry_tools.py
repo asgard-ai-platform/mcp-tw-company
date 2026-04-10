@@ -9,7 +9,7 @@ from connectors.rest_client import api_get
 
 
 @mcp.tool()
-def get_company_registration_basic_info(
+def get_company_registration_profile_by_number(
     business_accounting_no: Annotated[
         str,
         Field(
@@ -36,9 +36,9 @@ def get_company_registration_basic_info(
         ),
     ] = 50,
 ) -> dict:
-    """Get company registration basic information by unified business number."""
+    """Get company registration profile by unified business number."""
     records = api_get(
-        "company_registration_basic_info",
+        "company_registration_profile",
         params={
             "$format": "json",
             "$filter": f"Business_Accounting_NO eq {business_accounting_no}",
@@ -63,7 +63,7 @@ def get_company_registration_basic_info(
 
 
 @mcp.tool()
-def get_business_registration_basic_info(
+def get_business_registration_profile_by_agency(
     president_no: Annotated[
         str,
         Field(
@@ -99,9 +99,9 @@ def get_business_registration_basic_info(
         ),
     ] = 50,
 ) -> dict:
-    """Get business registration basic information by business number and agency."""
+    """Get business registration profile by business number and agency."""
     records = api_get(
-        "business_registration_basic_info",
+        "business_registration_profile",
         params={
             "$format": "json",
             "$filter": f"President_No eq {president_no} and Agency eq {agency}",
@@ -118,6 +118,60 @@ def get_business_registration_basic_info(
         "query": {
             "president_no": president_no,
             "agency": agency,
+            "skip": skip,
+            "top": top,
+        },
+        "count": len(records),
+        "items": records,
+    }
+
+
+@mcp.tool()
+def get_business_registration_items_by_number(
+    president_no: Annotated[
+        str,
+        Field(
+            description="Unified business number for the registered business",
+            min_length=8,
+            max_length=8,
+            pattern=r"^\d{8}$",
+        ),
+    ],
+    skip: Annotated[
+        int,
+        Field(
+            description="Number of records to skip",
+            ge=0,
+            le=500000,
+        ),
+    ] = 0,
+    top: Annotated[
+        int,
+        Field(
+            description="Maximum number of records to return",
+            ge=1,
+            le=1000,
+        ),
+    ] = 50,
+) -> dict:
+    """Get business registration items by business number."""
+    records = api_get(
+        "business_registration_items",
+        params={
+            "$format": "json",
+            "$filter": f"President_No eq {president_no}",
+            "$skip": skip,
+            "$top": top,
+        },
+        retries=5,
+    )
+
+    if not isinstance(records, list):
+        raise ValueError("Unexpected API response: expected a list of business records")
+
+    return {
+        "query": {
+            "president_no": president_no,
             "skip": skip,
             "top": top,
         },

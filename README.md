@@ -14,7 +14,7 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 
 ## Available Tool
 
-- `get_company_registration_basic_info` — Query company registration basic info by unified business number
+- `get_company_registration_profile_by_number` — Query company registration profile by unified business number
 
 ## Quick Start
 

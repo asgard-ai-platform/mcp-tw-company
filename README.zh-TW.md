@@ -14,7 +14,7 @@
 
 ## 目前可用工具
 
-- `get_company_registration_basic_info` — 依統一編號查詢公司登記基本資料
+- `get_company_registration_profile_by_number` — 依統一編號查詢公司登記主體資料
 
 ## 快速開始
 
