@@ -15,6 +15,7 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 ## Available Tools
 
 - `get_company_registration_master_by_number` - Query company registration master profile by unified business number
+- `get_company_name_by_number` - Query company name by unified business number
 - `get_registry_entity_type_by_number` - Check whether a unified number is company, branch, or business
 - `get_company_registration_with_business_items_by_number` - Query company registration profile with business items by unified business number
 - `get_business_registration_profile_by_agency` - Query business registration profile by business number and agency code
