@@ -8,7 +8,6 @@ from app import mcp
 from connectors.rest_client import api_get
 
 
-@mcp.tool()
 def get_branch_offices_by_branch_number(
     branch_office_business_accounting_no: Annotated[
         str,
@@ -124,7 +123,6 @@ def get_company_registrations_by_name_keyword(
     }
 
 
-@mcp.tool()
 def get_business_registrations_by_name_keyword(
     business_name_keyword: Annotated[
         str,
@@ -240,7 +238,6 @@ def get_branch_offices_by_company_number(
     }
 
 
-@mcp.tool()
 def get_branch_office_changes_by_approval_date(
     chg_app_date: Annotated[
         str,

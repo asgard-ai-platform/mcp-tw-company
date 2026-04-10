@@ -33,7 +33,6 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 - Integrate `business name by number` from `855A3C87-003A-4930-AA4B-2F4130D713DC`
 - Investigate the upstream response issue for `business registrations by name keyword` (`A1B4CBFF-2D3A-409B-8A78-2AD94F63AE4A`): the endpoint currently returns `$format parameter is invalid` instead of JSON/XML data in this environment
 - Investigate the upstream response issue for `branch offices by branch number` (`23632BB3-5DB7-4423-9643-1D4AC140D479`): the endpoint currently returns `$format parameter is invalid` instead of JSON/XML data in this environment
-- Investigate the upstream response issue: the endpoint currently returns `$format parameter is invalid` instead of JSON/XML data in this environment
 
 ## Quick Start
 
