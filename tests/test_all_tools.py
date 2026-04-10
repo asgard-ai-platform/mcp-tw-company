@@ -16,7 +16,7 @@ import traceback
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Import tool modules to trigger @mcp.tool() registration
-import tools.sample_tools  # noqa: F401
+import tools.company_registry_tools  # noqa: F401
 
 from app import mcp
 
@@ -63,17 +63,15 @@ def main():
     print(f"{'#'*60}")
 
     # =========================================================================
-    # TODO: Replace with your actual tool tests
+    # Tool tests
     # =========================================================================
 
-    # Test 1: get_item
-    # run_test("get_item", tools.sample_tools.get_item, item_id="test-123")
-
-    # Test 2: list_items
-    # run_test("list_items", tools.sample_tools.list_items, limit=5)
-
-    # Test 3: get_item_summary
-    # run_test("get_item_summary", tools.sample_tools.get_item_summary, days=7)
+    run_test(
+        "get_company_registration_basic_info",
+        tools.company_registry_tools.get_company_registration_basic_info,
+        business_accounting_no="00208407",
+        top=1,
+    )
 
     # =========================================================================
     # Summary
