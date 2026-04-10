@@ -9,6 +9,60 @@ from connectors.rest_client import api_get
 
 
 @mcp.tool()
+def get_registry_entity_type_by_number(
+    no: Annotated[
+        str,
+        Field(
+            description="Unified business number to determine company/branch/business type",
+            min_length=8,
+            max_length=8,
+            pattern=r"^\d{8}$",
+        ),
+    ],
+    skip: Annotated[
+        int,
+        Field(
+            description="Number of records to skip",
+            ge=0,
+            le=500000,
+        ),
+    ] = 0,
+    top: Annotated[
+        int,
+        Field(
+            description="Maximum number of records to return",
+            ge=1,
+            le=1000,
+        ),
+    ] = 50,
+) -> dict:
+    """Check whether a unified number is company, branch, or business."""
+    records = api_get(
+        "registry_entity_type_by_number",
+        params={
+            "$format": "json",
+            "$filter": f"No eq {no}",
+            "$skip": skip,
+            "$top": top,
+        },
+        retries=5,
+    )
+
+    if not isinstance(records, list):
+        raise ValueError("Unexpected API response: expected a list of classification records")
+
+    return {
+        "query": {
+            "no": no,
+            "skip": skip,
+            "top": top,
+        },
+        "count": len(records),
+        "items": records,
+    }
+
+
+@mcp.tool()
 def get_company_directors_by_number(
     business_accounting_no: Annotated[
         str,

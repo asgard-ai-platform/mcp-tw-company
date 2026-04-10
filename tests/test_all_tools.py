@@ -73,6 +73,12 @@ def main():
         top=1,
     )
     run_test(
+        "get_registry_entity_type_by_number",
+        tools.company_registry_tools.get_registry_entity_type_by_number,
+        no="00208407",
+        top=1,
+    )
+    run_test(
         "get_company_registration_with_business_items_by_number",
         tools.company_registry_tools.get_company_registration_with_business_items_by_number,
         business_accounting_no="20828393",
