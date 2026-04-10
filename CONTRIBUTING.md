@@ -1,59 +1,86 @@
 # Contributing
 
-Thank you for contributing to this MCP Server!
+Thank you for contributing to this MCP Server template.
 
 ## Setup
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-{service}.git
 cd mcp-{service}
-uv venv && source .venv/bin/activate
-uv pip install -e .
+
+# Initialize template placeholders
+uv run --no-project python scripts/init.py
+
+# Install dependencies
+uv sync
+
+# Create local environment file
 cp .env.example .env
-# Edit .env with your credentials
+```
+
+## Development Workflow
+
+```bash
+# Run server
+uv run python mcp_server.py
+
+# Validate auth/connectivity
+uv run --env-file .env python scripts/auth/test_connection.py
+
+# Run tool tests
+uv run --env-file .env python tests/test_all_tools.py
 ```
 
 ## Adding a New Tool
 
-1. **Choose module**: Pick an existing file in `tools/` or create a new `tools/{domain}_tools.py`
-2. **Import helpers**: `from connectors.rest_client import api_get, fetch_all_pages`
-3. **Write the tool**:
-   ```python
-   from app import mcp
-   from pydantic import Field
+1. Choose a module in `tools/` (or create a new `tools/{domain}_tools.py`).
+2. Import connector helpers (for example, `from connectors.rest_client import api_get`).
+3. Add a tool with `@mcp.tool()` and clear typed parameters.
+4. If you created a new tool module, import it in `mcp_server.py` to trigger registration.
+5. Add or update tests in `tests/test_all_tools.py`.
+6. Run the test commands above before opening a PR.
 
-   @mcp.tool()
-   def my_new_tool(
-       param: str = Field(description="What this param does"),
-   ) -> dict:
-       """What this tool does — shown in MCP tools/list."""
-       data = api_get("endpoint_key", path_params={"id": param})
-       return {"result": data}
-   ```
-4. **Register**: If you created a new module, add `import tools.{module}  # noqa: F401` in `mcp_server.py`
-5. **Test**: Add a test case in `tests/test_all_tools.py`
-6. **Verify**: Run `python tests/test_all_tools.py`
+## Parameter Typing Convention
+
+When a tool may be called directly in Python tests, avoid using `Field(...)` as the default value.
+Prefer `Annotated[..., Field(...)]` with a real Python default when needed.
+
+```python
+from typing import Annotated
+from pydantic import Field
+
+def my_tool(
+    keyword: Annotated[str, Field(description="Search keyword")],
+    limit: Annotated[int, Field(description="Maximum number of results")] = 10,
+) -> dict:
+    ...
+```
+
+This keeps direct Python calls and MCP-invoked calls consistent.
 
 ## Code Conventions
 
-- English for code, docstrings, and tool descriptions
-- Use connector helpers from `connectors/` — never call `requests` directly in tool functions
-- All tools return `dict`
-- Use Pydantic `Field()` for parameter descriptions
-- Only add dependencies that your connector type requires
+- Use English for code, docstrings, and tool descriptions.
+- Use connector helpers in `connectors/`; do not call `requests` directly in tool functions.
+- All tools must return `dict`.
+- Keep changes focused and dependency additions minimal.
 
-## Testing
+## Release and Publishing
 
-All tests run against the live API:
-```bash
-python scripts/auth/test_connection.py   # Validate credentials
-python tests/test_all_tools.py           # Run all tool tests
-```
+Publishing to PyPI is handled by GitHub Actions in `.github/workflows/publish.yml`.
+The workflow runs when a GitHub Release is published and uses trusted publishing (`id-token: write`).
+
+Typical release flow:
+
+1. Update changelog/version metadata.
+2. Merge to main.
+3. Create and publish a GitHub Release.
+4. Verify the workflow run and PyPI package.
 
 ## Pull Requests
 
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feat/add-new-tool`
-3. Make your changes
-4. Run tests
-5. Submit a PR with a clear description
+1. Fork the repository.
+2. Create a branch (example: `git checkout -b feat/add-new-tool`).
+3. Make changes with tests.
+4. Run connection and tool tests.
+5. Submit a PR with a clear summary and impact.
