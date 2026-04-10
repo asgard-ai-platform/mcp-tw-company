@@ -10,21 +10,6 @@ BASE_URL = "https://data.gcis.nat.gov.tw"
 # Default pagination size
 DEFAULT_PER_PAGE = 50
 
-# =============================================================================
-# Auth — choose ONE auth module and import it here
-# =============================================================================
-# For Bearer token auth:
-# from auth.bearer import get_auth_headers
-#
-# For API key auth:
-# from auth.api_key import get_auth_headers
-#
-# For OAuth 2.0 auth:
-# from auth.oauth2 import get_auth_headers
-#
-# For no auth (public APIs):
-# from auth.none import get_auth_headers
-
 from auth.none import get_auth_headers
 
 # =============================================================================
@@ -46,7 +31,7 @@ ENDPOINTS = {
 
 
 def get_headers() -> dict:
-    """Get request headers including auth."""
+    """Get request headers for the public open data API."""
     headers = {
         "Content-Type": "application/json",
         "Accept": "application/json",
