@@ -26,6 +26,7 @@ from auth.none import get_auth_headers
 #   }
 
 ENDPOINTS = {
+    "business_registrations_by_name_keyword": "/od/data/api/A1B4CBFF-2D3A-409B-8A78-2AD94F63AE4A",
     "company_registrations_by_name_keyword": "/od/data/api/6BBA2268-1367-4B42-9CCA-BC17499EBE8C",
     "company_registration_master": "/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6",
     "company_registration_with_business_items": "/od/data/api/236EE382-4942-41A9-BD03-CA0709025E7C",

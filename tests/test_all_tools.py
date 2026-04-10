@@ -79,6 +79,14 @@ def main():
         company_status="01",
         top=1,
     )
+    # Upstream endpoint currently returns "$format參數有誤", so skip first.
+    # run_test(
+    #     "get_business_registrations_by_name_keyword",
+    #     tools.company_registry_tools.get_business_registrations_by_name_keyword,
+    #     business_name_keyword="太陽光電",
+    #     business_current_status="01",
+    #     top=1,
+    # )
     run_test(
         "get_company_name_by_number",
         tools.company_registry_tools.get_company_name_by_number,

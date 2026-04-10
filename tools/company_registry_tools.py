@@ -125,6 +125,68 @@ def get_company_registrations_by_name_keyword(
 
 
 @mcp.tool()
+def get_business_registrations_by_name_keyword(
+    business_name_keyword: Annotated[
+        str,
+        Field(
+            description="Business name keyword for business registration search",
+            min_length=1,
+        ),
+    ],
+    business_current_status: Annotated[
+        str,
+        Field(
+            description="Business current status code",
+            min_length=2,
+            max_length=2,
+            pattern=r"^\d{2}$",
+        ),
+    ],
+    skip: Annotated[
+        int,
+        Field(
+            description="Number of records to skip",
+            ge=0,
+            le=500000,
+        ),
+    ] = 0,
+    top: Annotated[
+        int,
+        Field(
+            description="Maximum number of records to return",
+            ge=1,
+            le=1000,
+        ),
+    ] = 50,
+) -> dict:
+    """Search business registrations by business name keyword and status."""
+    records = api_get(
+        "business_registrations_by_name_keyword",
+        params={
+            "$format": "json",
+            "$filter": f"Business_Name like {business_name_keyword} and Business_Current_Status eq {business_current_status}",
+            "$skip": skip,
+            "$top": top,
+        },
+        retries=5,
+    )
+
+    if not isinstance(records, list):
+        raise ValueError("Unexpected API response: expected a list of business records")
+
+    return {
+        "query": {
+            "business_name_keyword": business_name_keyword,
+            "business_current_status": business_current_status,
+            "skip": skip,
+            "top": top,
+        },
+        "count": len(records),
+        "items": records,
+    }
+
+
+@mcp.tool()
 def get_branch_offices_by_company_number(
     business_accounting_no: Annotated[
         str,

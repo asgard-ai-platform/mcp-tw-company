@@ -14,6 +14,7 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 
 ## Available Tools
 
+- `get_business_registrations_by_name_keyword` - Search business registrations by business name keyword and status
 - `get_company_registrations_by_name_keyword` - Search company registrations by company name keyword and status
 - `get_branch_offices_by_branch_number` - Query branch office records by branch office unified business number
 - `get_branch_offices_by_company_number` - Query branch office records by company unified business number
@@ -30,6 +31,7 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 
 - Integrate `company registration basic data (application 2)` from `F05D1060-7D57-4763-BDCE-0DAF5975AFE0`
 - Integrate `business name by number` from `855A3C87-003A-4930-AA4B-2F4130D713DC`
+- Investigate the upstream response issue for `business registrations by name keyword` (`A1B4CBFF-2D3A-409B-8A78-2AD94F63AE4A`): the endpoint currently returns `$format parameter is invalid` instead of JSON/XML data in this environment
 - Investigate the upstream response issue for `branch offices by branch number` (`23632BB3-5DB7-4423-9643-1D4AC140D479`): the endpoint currently returns `$format parameter is invalid` instead of JSON/XML data in this environment
 - Investigate the upstream response issue: the endpoint currently returns `$format parameter is invalid` instead of JSON/XML data in this environment
 
