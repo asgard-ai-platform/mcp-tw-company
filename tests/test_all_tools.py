@@ -72,7 +72,6 @@ def main():
         business_accounting_no="00208407",
         top=1,
     )
-
     run_test(
         "get_business_registration_profile_by_agency",
         tools.company_registry_tools.get_business_registration_profile_by_agency,
@@ -80,11 +79,16 @@ def main():
         agency="376610000A",
         top=1,
     )
-
     run_test(
         "get_business_registration_items_by_number",
         tools.company_registry_tools.get_business_registration_items_by_number,
         president_no="15725713",
+        top=1,
+    )
+    run_test(
+        "get_company_directors_by_number",
+        tools.company_registry_tools.get_company_directors_by_number,
+        business_accounting_no="00208407",
         top=1,
     )
 

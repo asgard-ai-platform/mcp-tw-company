@@ -17,6 +17,7 @@
 - `get_company_registration_profile_by_number` — 依統一編號查詢公司登記主體資料
 - `get_business_registration_profile_by_agency` — 依商業統編與申登機關代碼查詢商業登記主體資料
 - `get_business_registration_items_by_number` — 依商業統編查詢商業登記營業項目資料
+- `get_company_directors_by_number` — 依統一編號查詢公司董監事資料
 
 ## 快速開始
 
