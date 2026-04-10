@@ -73,6 +73,14 @@ def main():
         top=1,
     )
 
+    run_test(
+        "get_business_registration_basic_info",
+        tools.company_registry_tools.get_business_registration_basic_info,
+        president_no="15725713",
+        agency="376610000A",
+        top=1,
+    )
+
     # =========================================================================
     # Summary
     # =========================================================================

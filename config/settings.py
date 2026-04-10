@@ -27,6 +27,7 @@ from auth.none import get_auth_headers
 
 ENDPOINTS = {
     "company_registration_basic_info": "/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6",
+    "business_registration_basic_info": "/od/data/api/7E6AFA72-AD6A-46D3-8681-ED77951D912D",
 }
 
 

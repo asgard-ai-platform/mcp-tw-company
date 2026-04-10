@@ -60,3 +60,67 @@ def get_company_registration_basic_info(
         "count": len(records),
         "items": records,
     }
+
+
+@mcp.tool()
+def get_business_registration_basic_info(
+    president_no: Annotated[
+        str,
+        Field(
+            description="Unified business number for the registered business",
+            min_length=8,
+            max_length=8,
+            pattern=r"^\d{8}$",
+        ),
+    ],
+    agency: Annotated[
+        str,
+        Field(
+            description="Business registration agency code",
+            min_length=10,
+            max_length=10,
+            pattern=r"^[0-9A-Z]{10}$",
+        ),
+    ],
+    skip: Annotated[
+        int,
+        Field(
+            description="Number of records to skip",
+            ge=0,
+            le=500000,
+        ),
+    ] = 0,
+    top: Annotated[
+        int,
+        Field(
+            description="Maximum number of records to return",
+            ge=1,
+            le=1000,
+        ),
+    ] = 50,
+) -> dict:
+    """Get business registration basic information by business number and agency."""
+    records = api_get(
+        "business_registration_basic_info",
+        params={
+            "$format": "json",
+            "$filter": f"President_No eq {president_no} and Agency eq {agency}",
+            "$skip": skip,
+            "$top": top,
+        },
+        retries=5,
+    )
+
+    if not isinstance(records, list):
+        raise ValueError("Unexpected API response: expected a list of business records")
+
+    return {
+        "query": {
+            "president_no": president_no,
+            "agency": agency,
+            "skip": skip,
+            "top": top,
+        },
+        "count": len(records),
+        "items": records,
+    }
