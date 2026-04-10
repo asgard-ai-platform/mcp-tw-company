@@ -25,6 +25,11 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 - `get_business_registration_items_by_number` - Query business registration items by business number
 - `get_company_directors_by_number` - Query company directors/supervisors by unified business number
 
+## TODO
+
+- Integrate `company registration basic data (application 2)` from `F05D1060-7D57-4763-BDCE-0DAF5975AFE0`
+- Investigate the upstream response issue: the endpoint currently returns `$format parameter is invalid` instead of JSON/XML data in this environment
+
 ## Quick Start
 
 ```bash

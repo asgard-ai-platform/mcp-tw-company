@@ -25,6 +25,11 @@
 - `get_business_registration_items_by_number` — 依商業統編查詢商業登記營業項目資料
 - `get_company_directors_by_number` — 依統一編號查詢公司董監事資料
 
+## TODO
+
+- 介接 `公司登記基本資料-應用二`：`F05D1060-7D57-4763-BDCE-0DAF5975AFE0`
+- 追查上游端點異常：目前在此環境會直接回 `$format參數有誤`，尚未取得正常 JSON/XML 回應
+
 ## 快速開始
 
 ```bash
