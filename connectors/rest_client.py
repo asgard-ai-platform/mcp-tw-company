@@ -1,6 +1,8 @@
 """REST API connector with retry, pagination, and rate limiting."""
 
 import time
+from typing import Any
+
 import requests
 from config.settings import get_headers, get_url, DEFAULT_PER_PAGE
 
@@ -23,7 +25,7 @@ def api_request(
     path_params: dict | None = None,
     retries: int = 3,
     timeout: int = 60,
-) -> dict:
+) -> Any:
     """Make an HTTP request with exponential backoff retry.
 
     Args:
@@ -36,7 +38,7 @@ def api_request(
         timeout: Request timeout in seconds.
 
     Returns:
-        Parsed JSON response as dict.
+        Parsed JSON response.
 
     Raises:
         ServiceAPIError: On non-transient HTTP errors.
@@ -62,7 +64,19 @@ def api_request(
                     endpoint=endpoint_key,
                 )
 
-            return response.json()
+            try:
+                return response.json()
+            except requests.exceptions.JSONDecodeError as exc:
+                if attempt < retries - 1:
+                    wait = 2**attempt
+                    time.sleep(wait)
+                    continue
+
+                raise ServiceAPIError(
+                    status_code=response.status_code,
+                    message=f"Failed to decode JSON response: {response.text[:500]}",
+                    endpoint=endpoint_key,
+                ) from exc
 
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
             if attempt < retries - 1:
@@ -81,7 +95,7 @@ def api_get(
     params: dict | None = None,
     path_params: dict | None = None,
     retries: int = 3,
-) -> dict:
+) -> Any:
     """Convenience wrapper for GET requests."""
     return api_request("GET", endpoint_key, params=params, path_params=path_params, retries=retries)
 
@@ -91,7 +105,7 @@ def api_post(
     json_body: dict | None = None,
     params: dict | None = None,
     path_params: dict | None = None,
-) -> dict:
+) -> Any:
     """Convenience wrapper for POST requests."""
     return api_request("POST", endpoint_key, params=params, json_body=json_body, path_params=path_params)
 
@@ -101,7 +115,7 @@ def api_put(
     json_body: dict | None = None,
     params: dict | None = None,
     path_params: dict | None = None,
-) -> dict:
+) -> Any:
     """Convenience wrapper for PUT requests."""
     return api_request("PUT", endpoint_key, params=params, json_body=json_body, path_params=path_params)
 
@@ -110,7 +124,7 @@ def api_delete(
     endpoint_key: str,
     params: dict | None = None,
     path_params: dict | None = None,
-) -> dict:
+) -> Any:
     """Convenience wrapper for DELETE requests."""
     return api_request("DELETE", endpoint_key, params=params, path_params=path_params)
 
