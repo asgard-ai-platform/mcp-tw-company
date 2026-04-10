@@ -15,13 +15,12 @@
 ## 目前可用工具
 
 - `get_company_registration_profile_by_number` — 依統一編號查詢公司登記主體資料
+- `get_business_registration_profile_by_agency` — 依商業統編與申登機關代碼查詢商業登記主體資料
+- `get_business_registration_items_by_number` — 依商業統編查詢商業登記營業項目資料
 
 ## 快速開始
 
 ```bash
-# 初始化專案（替換 tw-company 佔位符）
-uv run --no-project python scripts/init.py
-
 # 環境設定
 uv sync
 
@@ -49,21 +48,6 @@ mcp-tw-company/
 └── scripts/auth/test_connection.py
 ```
 
-## 新增工具
-
-```python
-from app import mcp
-from pydantic import Field
-from connectors.rest_client import api_get
-
-@mcp.tool()
-def get_order(
-    order_id: str = Field(description="要查詢的訂單 ID"),
-) -> dict:
-    """取得特定訂單的詳細資訊。"""
-    return api_get("order_detail", path_params={"order_id": order_id})
-```
-
 ## 測試
 
 ```bash
@@ -77,4 +61,4 @@ MIT License — 詳見 [LICENSE](LICENSE)。
 
 ## 資料來源
 
-目前使用經濟部商業發展署 GCIS 公司登記基本資料開放資料端點。
+目前使用經濟部商業發展署 GCIS 公司登記與商業登記開放資料端點。

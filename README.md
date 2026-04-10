@@ -12,16 +12,15 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 - **No-auth public API access** — Uses the GCIS open data endpoint directly
 - **E2E testing** — Live API test runner
 
-## Available Tool
+## Available Tools
 
 - `get_company_registration_profile_by_number` — Query company registration profile by unified business number
+- `get_business_registration_profile_by_agency` — Query business registration profile by business number and agency code
+- `get_business_registration_items_by_number` — Query business registration items by business number
 
 ## Quick Start
 
 ```bash
-# Initialize project (replaces tw-company placeholders)
-uv run --no-project python scripts/init.py
-
 # Setup
 uv sync
 
@@ -49,21 +48,6 @@ mcp-tw-company/
 └── scripts/auth/test_connection.py
 ```
 
-## Adding a Tool
-
-```python
-from app import mcp
-from pydantic import Field
-from connectors.rest_client import api_get
-
-@mcp.tool()
-def get_order(
-    order_id: str = Field(description="The order ID to look up"),
-) -> dict:
-    """Get details of a specific order."""
-    return api_get("order_detail", path_params={"order_id": order_id})
-```
-
 ## Testing
 
 ```bash
@@ -77,4 +61,4 @@ MIT License — see [LICENSE](LICENSE) for details.
 
 ## Data Source
 
-This project currently uses the Ministry of Economic Affairs GCIS open data endpoint for company registration basic information.
+This project currently uses Ministry of Economic Affairs GCIS open data endpoints for company and business registration data.
