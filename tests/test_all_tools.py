@@ -73,6 +73,13 @@ def main():
         top=1,
     )
     run_test(
+        "get_company_registrations_by_name_keyword",
+        tools.company_registry_tools.get_company_registrations_by_name_keyword,
+        company_name_keyword="肆嘉",
+        company_status="01",
+        top=1,
+    )
+    run_test(
         "get_company_name_by_number",
         tools.company_registry_tools.get_company_name_by_number,
         business_accounting_no="20828393",

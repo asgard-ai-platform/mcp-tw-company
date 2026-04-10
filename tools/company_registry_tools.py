@@ -9,6 +9,68 @@ from connectors.rest_client import api_get
 
 
 @mcp.tool()
+def get_company_registrations_by_name_keyword(
+    company_name_keyword: Annotated[
+        str,
+        Field(
+            description="Company name keyword for company registration search",
+            min_length=1,
+        ),
+    ],
+    company_status: Annotated[
+        str,
+        Field(
+            description="Company status code",
+            min_length=2,
+            max_length=2,
+            pattern=r"^\d{2}$",
+        ),
+    ],
+    skip: Annotated[
+        int,
+        Field(
+            description="Number of records to skip",
+            ge=0,
+            le=500000,
+        ),
+    ] = 0,
+    top: Annotated[
+        int,
+        Field(
+            description="Maximum number of records to return",
+            ge=1,
+            le=1000,
+        ),
+    ] = 50,
+) -> dict:
+    """Search company registrations by company name keyword and status."""
+    records = api_get(
+        "company_registrations_by_name_keyword",
+        params={
+            "$format": "json",
+            "$filter": f"Company_Name like {company_name_keyword} and Company_Status eq {company_status}",
+            "$skip": skip,
+            "$top": top,
+        },
+        retries=5,
+    )
+
+    if not isinstance(records, list):
+        raise ValueError("Unexpected API response: expected a list of company records")
+
+    return {
+        "query": {
+            "company_name_keyword": company_name_keyword,
+            "company_status": company_status,
+            "skip": skip,
+            "top": top,
+        },
+        "count": len(records),
+        "items": records,
+    }
+
+
+@mcp.tool()
 def get_branch_offices_by_company_number(
     business_accounting_no: Annotated[
         str,

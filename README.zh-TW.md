@@ -14,6 +14,7 @@
 
 ## 目前可用工具
 
+- `get_company_registrations_by_name_keyword` — 依公司名稱關鍵字與狀態代碼查詢公司登記資料
 - `get_branch_offices_by_company_number` — 依公司統一編號查詢分公司資料
 - `get_branch_office_changes_by_approval_date` — 依最後核准變更日期查詢分公司資料異動（民國年月日 7 碼）
 - `get_company_registration_master_by_number` — 依統一編號查詢公司登記主檔資料
