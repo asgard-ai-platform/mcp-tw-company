@@ -30,7 +30,7 @@ ENDPOINTS = {
     "company_registration_master": "/od/data/api/5F64D864-61CB-4D0D-8AD9-492047CC1EA6",
     "company_registration_with_business_items": "/od/data/api/236EE382-4942-41A9-BD03-CA0709025E7C",
     "company_name_by_number": "/od/data/api/9D17AE0D-09B5-4732-A8F4-81ADED04B679",
-    "business_name_by_number": "/od/data/api/855A3C87-003A-4930-AA4B-2F4130D713DC",
+    "branch_offices_by_branch_number": "/od/data/api/23632BB3-5DB7-4423-9643-1D4AC140D479",
     "branch_offices_by_company_number": "/od/data/api/FDB8D2C8-573D-4276-BFA4-8D3925ABE1CB",
     "branch_office_changes_by_approval_date": "/od/data/api/F0CAB3B6-7A39-46DD-B490-0EED944783BD",
     "registry_entity_type_by_number": "/od/data/api/673F0FC0-B3A7-429F-9041-E9866836B66D",

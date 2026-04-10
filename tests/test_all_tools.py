@@ -79,13 +79,6 @@ def main():
         company_status="01",
         top=1,
     )
-    # Upstream endpoint currently returns "$format參數有誤", so skip first.
-    # run_test(
-    #     "get_business_name_by_number",
-    #     tools.company_registry_tools.get_business_name_by_number,
-    #     president_no="15725713",
-    #     top=1,
-    # )
     run_test(
         "get_company_name_by_number",
         tools.company_registry_tools.get_company_name_by_number,
@@ -98,6 +91,13 @@ def main():
         business_accounting_no="20828393",
         top=1,
     )
+    # Upstream endpoint currently returns "$format參數有誤", so skip first.
+    # run_test(
+    #     "get_branch_offices_by_branch_number",
+    #     tools.company_registry_tools.get_branch_offices_by_branch_number,
+    #     branch_office_business_accounting_no="22956458",
+    #     top=1,
+    # )
     run_test(
         "get_registry_entity_type_by_number",
         tools.company_registry_tools.get_registry_entity_type_by_number,

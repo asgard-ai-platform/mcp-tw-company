@@ -15,6 +15,7 @@
 ## 目前可用工具
 
 - `get_company_registrations_by_name_keyword` — 依公司名稱關鍵字與狀態代碼查詢公司登記資料
+- `get_branch_offices_by_branch_number` — 依分公司統一編號查詢分公司資料
 - `get_branch_offices_by_company_number` — 依公司統一編號查詢分公司資料
 - `get_branch_office_changes_by_approval_date` — 依最後核准變更日期查詢分公司資料異動（民國年月日 7 碼）
 - `get_company_registration_master_by_number` — 依統一編號查詢公司登記主檔資料
@@ -29,6 +30,7 @@
 
 - 介接 `公司登記基本資料-應用二`：`F05D1060-7D57-4763-BDCE-0DAF5975AFE0`
 - 介接 `統編查商號名稱`：`855A3C87-003A-4930-AA4B-2F4130D713DC`
+- 追查 `分公司統編查分公司資料` 上游端點異常：`23632BB3-5DB7-4423-9643-1D4AC140D479` 目前在此環境也會直接回 `$format參數有誤`
 - 追查上游端點異常：目前在此環境會直接回 `$format參數有誤`，尚未取得正常 JSON/XML 回應
 
 ## 快速開始

@@ -9,6 +9,60 @@ from connectors.rest_client import api_get
 
 
 @mcp.tool()
+def get_branch_offices_by_branch_number(
+    branch_office_business_accounting_no: Annotated[
+        str,
+        Field(
+            description="Unified business number for the branch office",
+            min_length=8,
+            max_length=8,
+            pattern=r"^\d{8}$",
+        ),
+    ],
+    skip: Annotated[
+        int,
+        Field(
+            description="Number of records to skip",
+            ge=0,
+            le=500000,
+        ),
+    ] = 0,
+    top: Annotated[
+        int,
+        Field(
+            description="Maximum number of records to return",
+            ge=1,
+            le=1000,
+        ),
+    ] = 50,
+) -> dict:
+    """Get branch office records by branch office unified business number."""
+    records = api_get(
+        "branch_offices_by_branch_number",
+        params={
+            "$format": "json",
+            "$filter": f"Branch_Office_Business_Accounting_NO eq {branch_office_business_accounting_no}",
+            "$skip": skip,
+            "$top": top,
+        },
+        retries=5,
+    )
+
+    if not isinstance(records, list):
+        raise ValueError("Unexpected API response: expected a list of branch office records")
+
+    return {
+        "query": {
+            "branch_office_business_accounting_no": branch_office_business_accounting_no,
+            "skip": skip,
+            "top": top,
+        },
+        "count": len(records),
+        "items": records,
+    }
+
+
+@mcp.tool()
 def get_company_registrations_by_name_keyword(
     company_name_keyword: Annotated[
         str,
