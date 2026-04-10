@@ -14,6 +14,7 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 
 ## Available Tools
 
+- `get_branch_office_changes_by_approval_date` - Query branch office changes by approval date (ROC 7-digit date)
 - `get_company_registration_master_by_number` - Query company registration master profile by unified business number
 - `get_company_name_by_number` - Query company name by unified business number
 - `get_registry_entity_type_by_number` - Check whether a unified number is company, branch, or business

@@ -109,6 +109,13 @@ def main():
         business_accounting_no="00208407",
         top=1,
     )
+    # Blocked by IP, skip first
+    # run_test(
+    #     "get_branch_office_changes_by_approval_date",
+    #     tools.company_registry_tools.get_branch_office_changes_by_approval_date,
+    #     chg_app_date="1000315",
+    #     top=1,
+    # )
 
     # =========================================================================
     # Summary

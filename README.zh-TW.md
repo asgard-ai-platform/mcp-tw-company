@@ -14,6 +14,7 @@
 
 ## 目前可用工具
 
+- `get_branch_office_changes_by_approval_date` — 依最後核准變更日期查詢分公司資料異動（民國年月日 7 碼）
 - `get_company_registration_master_by_number` — 依統一編號查詢公司登記主檔資料
 - `get_company_name_by_number` — 依統一編號查詢公司名稱
 - `get_registry_entity_type_by_number` — 依統一編號判斷是否為公司、分公司或商業

@@ -9,6 +9,60 @@ from connectors.rest_client import api_get
 
 
 @mcp.tool()
+def get_branch_office_changes_by_approval_date(
+    chg_app_date: Annotated[
+        str,
+        Field(
+            description="Last approved change date in ROC format yyyMMdd (7 digits)",
+            min_length=7,
+            max_length=7,
+            pattern=r"^\d{7}$",
+        ),
+    ],
+    skip: Annotated[
+        int,
+        Field(
+            description="Number of records to skip",
+            ge=0,
+            le=500000,
+        ),
+    ] = 0,
+    top: Annotated[
+        int,
+        Field(
+            description="Maximum number of records to return",
+            ge=1,
+            le=1000,
+        ),
+    ] = 50,
+) -> dict:
+    """Query branch office change records by approval date."""
+    records = api_get(
+        "branch_office_changes_by_approval_date",
+        params={
+            "$format": "json",
+            "$filter": f"Chg_App_Date eq {chg_app_date}",
+            "$skip": skip,
+            "$top": top,
+        },
+        retries=5,
+    )
+
+    if not isinstance(records, list):
+        raise ValueError("Unexpected API response: expected a list of branch office records")
+
+    return {
+        "query": {
+            "chg_app_date": chg_app_date,
+            "skip": skip,
+            "top": top,
+        },
+        "count": len(records),
+        "items": records,
+    }
+
+
+@mcp.tool()
 def get_company_name_by_number(
     business_accounting_no: Annotated[
         str,
