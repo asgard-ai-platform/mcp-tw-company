@@ -21,7 +21,7 @@ def check_connection():
 
     try:
         headers = get_headers()
-        url = get_url("company_registration_profile")
+        url = get_url("company_registration_master")
         response = requests.get(
             url,
             headers=headers,
