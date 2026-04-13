@@ -1,10 +1,38 @@
 """REST API connector with retry, pagination, and rate limiting."""
 
+import ssl
 import time
 from typing import Any
 
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.poolmanager import PoolManager
+from urllib3.util import create_urllib3_context
+
 from config.settings import get_headers, get_url, DEFAULT_PER_PAGE
+
+
+class GCISHTTPAdapter(HTTPAdapter):
+    """HTTP adapter with relaxed strict-cert flag for GCIS endpoint."""
+
+    def init_poolmanager(self, connections, maxsize, block=False, **pool_kwargs):
+        context = create_urllib3_context()
+        context.load_default_certs()
+
+        if hasattr(ssl, "VERIFY_X509_STRICT"):
+            context.verify_flags &= ~ssl.VERIFY_X509_STRICT
+
+        self.poolmanager = PoolManager(
+            num_pools=connections,
+            maxsize=maxsize,
+            block=block,
+            ssl_context=context,
+            **pool_kwargs,
+        )
+
+
+_session = requests.Session()
+_session.mount("https://data.gcis.nat.gov.tw/", GCISHTTPAdapter())
 
 
 class ServiceAPIError(Exception):
@@ -48,7 +76,7 @@ def api_request(
 
     for attempt in range(retries):
         try:
-            response = requests.request(
+            response = _session.request(
                 method=method.upper(),
                 url=url,
                 headers=headers,
@@ -97,7 +125,9 @@ def api_get(
     retries: int = 3,
 ) -> Any:
     """Convenience wrapper for GET requests."""
-    return api_request("GET", endpoint_key, params=params, path_params=path_params, retries=retries)
+    return api_request(
+        "GET", endpoint_key, params=params, path_params=path_params, retries=retries
+    )
 
 
 def api_post(
@@ -107,7 +137,13 @@ def api_post(
     path_params: dict | None = None,
 ) -> Any:
     """Convenience wrapper for POST requests."""
-    return api_request("POST", endpoint_key, params=params, json_body=json_body, path_params=path_params)
+    return api_request(
+        "POST",
+        endpoint_key,
+        params=params,
+        json_body=json_body,
+        path_params=path_params,
+    )
 
 
 def api_put(
@@ -117,7 +153,9 @@ def api_put(
     path_params: dict | None = None,
 ) -> Any:
     """Convenience wrapper for PUT requests."""
-    return api_request("PUT", endpoint_key, params=params, json_body=json_body, path_params=path_params)
+    return api_request(
+        "PUT", endpoint_key, params=params, json_body=json_body, path_params=path_params
+    )
 
 
 def api_delete(

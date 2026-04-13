@@ -4,6 +4,8 @@ Thank you for contributing to this MCP Server template.
 
 ## Setup
 
+Prerequisites: Python `3.14.x` and `uv`.
+
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-{service}.git
 cd mcp-{service}
