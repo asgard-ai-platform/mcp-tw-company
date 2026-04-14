@@ -1,23 +1,17 @@
 # Contributing
 
-Thank you for contributing to this MCP Server template.
+Thank you for contributing to mcp-tw-company.
 
 ## Setup
 
 Prerequisites: Python `3.14.x` and `uv`.
 
 ```bash
-git clone https://github.com/asgard-ai-platform/mcp-{service}.git
-cd mcp-{service}
-
-# Initialize template placeholders
-uv run --no-project python scripts/init.py
+git clone https://github.com/asgard-ai-platform/mcp-tw-company.git
+cd mcp-tw-company
 
 # Install dependencies
 uv sync
-
-# Create local environment file
-cp .env.example .env
 ```
 
 ## Development Workflow
@@ -26,11 +20,11 @@ cp .env.example .env
 # Run server
 uv run python mcp_server.py
 
-# Validate auth/connectivity
-uv run --env-file .env python scripts/auth/test_connection.py
+# Validate connectivity
+uv run python scripts/auth/test_connection.py
 
 # Run tool tests
-uv run --env-file .env python tests/test_all_tools.py
+uv run python tests/test_all_tools.py
 ```
 
 ## Adding a New Tool
