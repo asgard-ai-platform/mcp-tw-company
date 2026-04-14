@@ -45,10 +45,13 @@ def get_branch_offices_by_branch_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
-        raise ValueError("Unexpected API response: expected a list of branch office records")
+        raise ValueError(
+            "Unexpected API response: expected a list of branch office records"
+        )
 
     return {
         "query": {
@@ -106,6 +109,7 @@ def get_company_registrations_by_name_keyword(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
@@ -167,6 +171,7 @@ def get_business_registrations_by_name_keyword(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
@@ -222,10 +227,13 @@ def get_branch_offices_by_company_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
-        raise ValueError("Unexpected API response: expected a list of branch office records")
+        raise ValueError(
+            "Unexpected API response: expected a list of branch office records"
+        )
 
     return {
         "query": {
@@ -275,10 +283,13 @@ def get_branch_office_changes_by_approval_date(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
-        raise ValueError("Unexpected API response: expected a list of branch office records")
+        raise ValueError(
+            "Unexpected API response: expected a list of branch office records"
+        )
 
     return {
         "query": {
@@ -329,6 +340,7 @@ def get_company_name_by_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
@@ -383,10 +395,13 @@ def get_registry_entity_type_by_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
-        raise ValueError("Unexpected API response: expected a list of classification records")
+        raise ValueError(
+            "Unexpected API response: expected a list of classification records"
+        )
 
     return {
         "query": {
@@ -437,6 +452,7 @@ def get_company_directors_by_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
@@ -451,6 +467,7 @@ def get_company_directors_by_number(
         "count": len(records),
         "items": records,
     }
+
 
 @mcp.tool()
 def get_company_registration_master_by_number(
@@ -490,6 +507,7 @@ def get_company_registration_master_by_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
@@ -544,6 +562,7 @@ def get_company_registration_with_business_items_by_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
@@ -607,6 +626,7 @@ def get_business_registration_profile_by_agency(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
@@ -662,6 +682,7 @@ def get_business_registration_items_by_number(
             "$top": top,
         },
         retries=5,
+        empty_response=[],
     )
 
     if not isinstance(records, list):
