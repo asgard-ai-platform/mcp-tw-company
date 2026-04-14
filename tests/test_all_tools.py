@@ -32,9 +32,9 @@ def run_test(name: str, fn, **kwargs):
         fn: Tool function to call.
         **kwargs: Arguments to pass to the tool function.
     """
-    print(f"\n{'='*60}")
+    print(f"\n{'=' * 60}")
     print(f"TEST: {name}")
-    print(f"{'='*60}")
+    print(f"{'=' * 60}")
     try:
         result = fn(**kwargs)
         print(f"  PASS")
@@ -56,11 +56,13 @@ def main():
     tools_list = asyncio.run(mcp.list_tools())
     print(f"Registered tools: {len(tools_list)}")
     for tool in tools_list:
-        print(f"  - {tool.name}: {tool.description[:80] if tool.description else 'no description'}")
+        print(
+            f"  - {tool.name}: {tool.description[:80] if tool.description else 'no description'}"
+        )
 
-    print(f"\n{'#'*60}")
+    print(f"\n{'#' * 60}")
     print(f"RUNNING E2E TESTS")
-    print(f"{'#'*60}")
+    print(f"{'#' * 60}")
 
     # =========================================================================
     # Tool tests
@@ -79,7 +81,7 @@ def main():
         company_status="01",
         top=1,
     )
-    # Upstream endpoint currently returns "$format參數有誤", so skip first.
+    # Upstream test API is IP-restricted, so skip first.
     # run_test(
     #     "get_business_registrations_by_name_keyword",
     #     tools.company_registry_tools.get_business_registrations_by_name_keyword,
@@ -99,7 +101,7 @@ def main():
         business_accounting_no="20828393",
         top=1,
     )
-    # Upstream endpoint currently returns "$format參數有誤", so skip first.
+    # Upstream test API is IP-restricted, so skip first.
     # run_test(
     #     "get_branch_offices_by_branch_number",
     #     tools.company_registry_tools.get_branch_offices_by_branch_number,
@@ -125,7 +127,7 @@ def main():
         agency="376610000A",
         top=1,
     )
-    # Upstream endpoint currently returns "$format參數有誤", so skip first.
+    # Upstream test API is IP-restricted, so skip first.
     # run_test(
     #     "get_business_registration_profile_application2_by_agency",
     #     tools.company_registry_tools.get_business_registration_profile_application2_by_agency,
@@ -156,9 +158,9 @@ def main():
     # =========================================================================
     # Summary
     # =========================================================================
-    print(f"\n{'#'*60}")
+    print(f"\n{'#' * 60}")
     print(f"TEST SUMMARY")
-    print(f"{'#'*60}")
+    print(f"{'#' * 60}")
 
     passed = sum(1 for status, _ in results if status == "PASS")
     failed = sum(1 for status, _ in results if status == "FAIL")
