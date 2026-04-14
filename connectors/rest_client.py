@@ -38,6 +38,8 @@ class GCISHTTPAdapter(HTTPAdapter):
 _session = requests.Session()
 _session.mount("https://data.gcis.nat.gov.tw/", GCISHTTPAdapter())
 
+_EMPTY_RESPONSE_UNSET = object()
+
 
 class ServiceAPIError(Exception):
     """Custom exception for API errors."""
@@ -57,6 +59,7 @@ def api_request(
     path_params: dict | None = None,
     retries: int = 3,
     timeout: int = 60,
+    empty_response: Any = _EMPTY_RESPONSE_UNSET,
 ) -> Any:
     """Make an HTTP request with exponential backoff retry.
 
@@ -68,6 +71,7 @@ def api_request(
         path_params: Path parameters for URL substitution.
         retries: Number of retry attempts for transient errors.
         timeout: Request timeout in seconds.
+        empty_response: Optional fallback value when response body is empty.
 
     Returns:
         Parsed JSON response.
@@ -95,6 +99,12 @@ def api_request(
                     message=response.text[:500],
                     endpoint=endpoint_key,
                 )
+
+            if (
+                not response.text.strip()
+                and empty_response is not _EMPTY_RESPONSE_UNSET
+            ):
+                return empty_response
 
             try:
                 return response.json()
@@ -127,10 +137,16 @@ def api_get(
     params: dict | None = None,
     path_params: dict | None = None,
     retries: int = 3,
+    empty_response: Any = _EMPTY_RESPONSE_UNSET,
 ) -> Any:
     """Convenience wrapper for GET requests."""
     return api_request(
-        "GET", endpoint_key, params=params, path_params=path_params, retries=retries
+        "GET",
+        endpoint_key,
+        params=params,
+        path_params=path_params,
+        retries=retries,
+        empty_response=empty_response,
     )
 
 
