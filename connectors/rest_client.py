@@ -19,6 +19,10 @@ class GCISHTTPAdapter(HTTPAdapter):
         context = create_urllib3_context()
         context.load_default_certs()
 
+        # GCIS currently serves a certificate chain that fails Python 3.14+
+        # strict X.509 verification (VERIFY_X509_STRICT). Keep CA validation
+        # enabled and relax only this flag for the GCIS host adapter.
+        # TODO: remove this workaround when upstream certificate metadata is fixed.
         if hasattr(ssl, "VERIFY_X509_STRICT"):
             context.verify_flags &= ~ssl.VERIFY_X509_STRICT
 
@@ -106,7 +110,7 @@ def api_request(
                     endpoint=endpoint_key,
                 ) from exc
 
-        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
+        except requests.exceptions.Timeout, requests.exceptions.ConnectionError:
             if attempt < retries - 1:
                 wait = 2**attempt
                 time.sleep(wait)
