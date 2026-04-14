@@ -1,15 +1,11 @@
-# MCP Server Template
+# MCP Taiwan Company Registry
 
 ## Overview
-This is a template for building MCP (Model Context Protocol) servers that expose AI-callable tools over stdio JSON-RPC 2.0. Part of the Asgard open-source ecosystem.
+MCP server for Taiwan company registry open data (GCIS). Exposes AI-callable tools over stdio JSON-RPC 2.0. Part of the Asgard open-source ecosystem.
 
 ## Setup
 ```bash
 # Prerequisite: Python 3.14.x
-
-# Initialize project (replaces {service} placeholders)
-uv run --no-project python scripts/init.py
-
 uv sync
 ```
 
@@ -21,10 +17,10 @@ uv run python mcp_server.py
 ## Test
 ```bash
 # Test connection
-uv run --env-file .env python scripts/auth/test_connection.py
+uv run python scripts/auth/test_connection.py
 
 # Run all tool tests
-uv run --env-file .env python tests/test_all_tools.py
+uv run python tests/test_all_tools.py
 ```
 
 ## Architecture
@@ -32,19 +28,19 @@ uv run --env-file .env python tests/test_all_tools.py
 ```
 stdio (JSON-RPC 2.0)
   → mcp_server.py (entry point, side-effect imports trigger tool registration)
-    → app.py (MCPServer singleton)
-      → tools/*_tools.py (@mcp.tool() decorated functions)
-        → connectors/*_client.py (data source connectors)
-          → auth/*.py (authentication)
-            → config/settings.py (endpoints, URL builder)
+    → app.py (FastMCP singleton)
+      → tools/company_registry_tools.py (@mcp.tool() decorated functions)
+        → connectors/rest_client.py (HTTP REST with retry + pagination)
+          → auth/none.py (no auth — public API)
+            → config/settings.py (GCIS endpoints, URL builder)
 ```
 
 ### Key Patterns
-- **Singleton**: `app.py` creates the `MCPServer` instance, imported everywhere
+- **Singleton**: `app.py` creates the `FastMCP` instance, imported everywhere
 - **Decorator registration**: `@mcp.tool()` with Pydantic `Field()` for typed parameters
 - **Side-effect imports**: `mcp_server.py` imports tool modules to trigger registration
-- **Pluggable connectors**: `connectors/` — REST, RSS, Scraper, MQTT, GraphQL
-- **Pluggable auth**: `auth/` — Bearer, API Key, OAuth 2.0, None
+- **REST connector**: `connectors/rest_client.py` — retry, pagination, TLS workaround for GCIS
+- **No-auth**: `auth/none.py` — GCIS is a public open data API
 
 ### Adding a New Tool
 1. Choose the appropriate tool module in `tools/` (or create a new one)

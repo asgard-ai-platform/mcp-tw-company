@@ -110,7 +110,7 @@ def api_request(
                     endpoint=endpoint_key,
                 ) from exc
 
-        except requests.exceptions.Timeout, requests.exceptions.ConnectionError:
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
             if attempt < retries - 1:
                 wait = 2**attempt
                 time.sleep(wait)

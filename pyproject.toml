@@ -5,32 +5,41 @@ build-backend = "hatchling.build"
 [project]
 name = "mcp-tw-company"
 version = "0.1.0"
-description = "MCP Server for Tw Company — AI-callable tools via Model Context Protocol"
+description = "MCP Server for Taiwan Company Registry — AI-callable tools for querying GCIS open data via Model Context Protocol"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.14"
 authors = [
     {name = "Asgard AI Platform", email = "dev@asgard.ai"},
 ]
+keywords = [
+    "mcp",
+    "mcp-server",
+    "taiwan",
+    "company-registry",
+    "gcis",
+    "open-data",
+    "ai-tools",
+    "model-context-protocol",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Libraries",
+]
 
-# Base dependencies (always required)
 dependencies = [
     "requests>=2.31.0",
     "mcp>=1.0.0",
 ]
 
-# ---------------------------------------------------------------------------
-# Connector-specific dependencies — uncomment what you need:
-# ---------------------------------------------------------------------------
-# RSS connector:
-#   "feedparser>=6.0.0",
-#
-# Scraper connector:
-#   "beautifulsoup4>=4.12.0",
-#
-# MQTT connector:
-#   "paho-mqtt>=2.0.0",
-# ---------------------------------------------------------------------------
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-tw-company"
+Repository = "https://github.com/asgard-ai-platform/mcp-tw-company"
+"Bug Tracker" = "https://github.com/asgard-ai-platform/mcp-tw-company/issues"
 
 [project.scripts]
 mcp-tw-company = "mcp_server:main"
