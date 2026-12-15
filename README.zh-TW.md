@@ -21,39 +21,43 @@
 - **E2E 測試** — 即時 API 測試執行器
 - **9 個已註冊工具** — 公司搜尋、董監事、營業項目、分公司等
 
-## 環境需求
+## 快速開始
+
+### 前置需求
 
 - Python `3.14.x`
 - [`uv`](https://docs.astral.sh/uv/)
 - 不需要 API 金鑰（公開資料）
 
-## 安裝
-
-### 從 PyPI 安裝
+### 安裝
 
 ```bash
 pip install mcp-tw-company
 ```
 
-### 使用 uvx（免安裝）
+或使用 uvx（免安裝）：
 
 ```bash
 uvx mcp-tw-company
 ```
 
-### 從原始碼安裝
+從原始碼安裝：
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tw-company.git
 cd mcp-tw-company
 uv sync
+
+# Test connection
+uv run python scripts/auth/test_connection.py
+
+# Run server
+uv run python mcp_server.py
 ```
 
-## 設定
+### 搭配 Claude Code
 
-### Claude Desktop
-
-加入 `claude_desktop_config.json`：
+加入專案中的 `.mcp.json`：
 
 ```json
 {
@@ -66,9 +70,9 @@ uv sync
 }
 ```
 
-### Claude Code
+### 搭配 Claude Desktop
 
-加入專案中的 `.mcp.json`：
+加入 `claude_desktop_config.json`：
 
 ```json
 {
@@ -96,18 +100,21 @@ uv sync
 }
 ```
 
-## 快速開始
+## 工具（9）
 
-```bash
-# 環境設定
-uv sync
+| 工具 | 說明 | 主要參數 |
+|------|------|----------|
+| `get_company_registrations_by_name_keyword` | 依名稱關鍵字搜尋公司 | `company_name_keyword`, `company_status` |
+| `get_company_registration_master_by_number` | 公司登記主檔 | `business_accounting_no`（8 碼） |
+| `get_company_registration_with_business_items_by_number` | 公司登記含營業項目 | `business_accounting_no`（8 碼） |
+| `get_company_directors_by_number` | 董監事資料 | `business_accounting_no`（8 碼） |
+| `get_company_name_by_number` | 統編查公司名稱 | `business_accounting_no`（8 碼） |
+| `get_registry_entity_type_by_number` | 統編類型判斷 | `no`（8 碼） |
+| `get_branch_offices_by_company_number` | 依公司統編查分公司 | `business_accounting_no`（8 碼） |
+| `get_business_registration_profile_by_agency` | 依機關查商業登記 | `president_no`, `agency` |
+| `get_business_registration_items_by_number` | 商業登記營業項目 | `president_no`（8 碼） |
 
-# 測試連線
-uv run python scripts/auth/test_connection.py
-
-# 啟動伺服器
-uv run python mcp_server.py
-```
+所有工具支援 `skip`（預設 0）和 `top`（預設 50）分頁參數。
 
 ## 使用範例
 
@@ -181,22 +188,6 @@ get_registry_entity_type_by_number(
 ```
 
 **結果：** `SUCCESS` — 回傳登記類型判斷結果（公司、分公司或商業）。
-
-## 工具一覽
-
-| 工具 | 說明 | 主要參數 |
-|------|------|----------|
-| `get_company_registrations_by_name_keyword` | 依名稱關鍵字搜尋公司 | `company_name_keyword`, `company_status` |
-| `get_company_registration_master_by_number` | 公司登記主檔 | `business_accounting_no`（8 碼） |
-| `get_company_registration_with_business_items_by_number` | 公司登記含營業項目 | `business_accounting_no`（8 碼） |
-| `get_company_directors_by_number` | 董監事資料 | `business_accounting_no`（8 碼） |
-| `get_company_name_by_number` | 統編查公司名稱 | `business_accounting_no`（8 碼） |
-| `get_registry_entity_type_by_number` | 統編類型判斷 | `no`（8 碼） |
-| `get_branch_offices_by_company_number` | 依公司統編查分公司 | `business_accounting_no`（8 碼） |
-| `get_business_registration_profile_by_agency` | 依機關查商業登記 | `president_no`, `agency` |
-| `get_business_registration_items_by_number` | 商業登記營業項目 | `president_no`（8 碼） |
-
-所有工具支援 `skip`（預設 0）和 `top`（預設 50）分頁參數。
 
 ## TODO
 
