@@ -1,18 +1,18 @@
 # MCP Taiwan Company Registry
 
 [![PyPI version](https://img.shields.io/pypi/v/mcp-tw-company)](https://pypi.org/project/mcp-tw-company/)
-[![Python](https://img.shields.io/pypi/pyversions/mcp-tw-company)](https://pypi.org/project/mcp-tw-company/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-tw-company)](https://pypi.org/project/mcp-tw-company/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tw-company)](https://github.com/asgard-ai-platform/mcp-tw-company/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-tw-company)](https://github.com/asgard-ai-platform/mcp-tw-company/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-tw-company)](https://github.com/asgard-ai-platform/mcp-tw-company/commits/main)
-
-An MCP server for Taiwan company registry open data, exposing AI-callable tools over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/). Powered by the Ministry of Economic Affairs GCIS open data endpoints.
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 
 [繁體中文](README.zh-TW.md)
 
-## Features
+An MCP server for Taiwan company registry open data, exposing AI-callable tools over [Model Context Protocol (MCP)](https://modelcontextprotocol.io/). Powered by the Ministry of Economic Affairs GCIS open data endpoints.
+
+## What This Does
 
 - **stdio JSON-RPC 2.0** — Standard MCP transport protocol
 - **`@mcp.tool()` decorator** — Pydantic-typed tool registration
@@ -21,39 +21,43 @@ An MCP server for Taiwan company registry open data, exposing AI-callable tools 
 - **E2E testing** — Live API test runner
 - **9 registered tools** — Company search, directors, business items, branch offices, and more
 
-## Prerequisites
+## Quick Start
+
+### Prerequisites
 
 - Python `3.14.x`
 - [`uv`](https://docs.astral.sh/uv/)
 - No API key required (public open data)
 
-## Installation
-
-### From PyPI
+### Install
 
 ```bash
 pip install mcp-tw-company
 ```
 
-### With uvx (no install needed)
+Or with uvx (no install needed):
 
 ```bash
 uvx mcp-tw-company
 ```
 
-### From source
+From source:
 
 ```bash
 git clone https://github.com/asgard-ai-platform/mcp-tw-company.git
 cd mcp-tw-company
 uv sync
+
+# Test connection
+uv run python scripts/auth/test_connection.py
+
+# Run server
+uv run python mcp_server.py
 ```
 
-## Configuration
+### Use with Claude Code
 
-### Claude Desktop
-
-Add to `claude_desktop_config.json`:
+Add to `.mcp.json` in your project:
 
 ```json
 {
@@ -66,9 +70,9 @@ Add to `claude_desktop_config.json`:
 }
 ```
 
-### Claude Code
+### Use with Claude Desktop
 
-Add to `.mcp.json` in your project:
+Add to `claude_desktop_config.json`:
 
 ```json
 {
@@ -96,18 +100,21 @@ Add to Cursor MCP settings:
 }
 ```
 
-## Quick Start
+## Tools (9)
 
-```bash
-# Setup
-uv sync
+| Tool | Description | Key Parameters |
+|------|-------------|----------------|
+| `get_company_registrations_by_name_keyword` | Search companies by name keyword | `company_name_keyword`, `company_status` |
+| `get_company_registration_master_by_number` | Company master profile | `business_accounting_no` (8 digits) |
+| `get_company_registration_with_business_items_by_number` | Company profile with business items | `business_accounting_no` (8 digits) |
+| `get_company_directors_by_number` | Directors and supervisors | `business_accounting_no` (8 digits) |
+| `get_company_name_by_number` | Company name lookup | `business_accounting_no` (8 digits) |
+| `get_registry_entity_type_by_number` | Entity type classification | `no` (8 digits) |
+| `get_branch_offices_by_company_number` | Branch offices by company | `business_accounting_no` (8 digits) |
+| `get_business_registration_profile_by_agency` | Business profile by agency | `president_no`, `agency` |
+| `get_business_registration_items_by_number` | Business registration items | `president_no` (8 digits) |
 
-# Test connection
-uv run python scripts/auth/test_connection.py
-
-# Run server
-uv run python mcp_server.py
-```
+All tools support `skip` (default 0) and `top` (default 50) pagination parameters.
 
 ## Usage Examples
 
@@ -181,22 +188,6 @@ get_registry_entity_type_by_number(
 ```
 
 **Result:** `SUCCESS` — Returns entity classification (company, branch office, or business).
-
-## Tools Reference
-
-| Tool | Description | Key Parameters |
-|------|-------------|----------------|
-| `get_company_registrations_by_name_keyword` | Search companies by name keyword | `company_name_keyword`, `company_status` |
-| `get_company_registration_master_by_number` | Company master profile | `business_accounting_no` (8 digits) |
-| `get_company_registration_with_business_items_by_number` | Company profile with business items | `business_accounting_no` (8 digits) |
-| `get_company_directors_by_number` | Directors and supervisors | `business_accounting_no` (8 digits) |
-| `get_company_name_by_number` | Company name lookup | `business_accounting_no` (8 digits) |
-| `get_registry_entity_type_by_number` | Entity type classification | `no` (8 digits) |
-| `get_branch_offices_by_company_number` | Branch offices by company | `business_accounting_no` (8 digits) |
-| `get_business_registration_profile_by_agency` | Business profile by agency | `president_no`, `agency` |
-| `get_business_registration_items_by_number` | Business registration items | `president_no` (8 digits) |
-
-All tools support `skip` (default 0) and `top` (default 50) pagination parameters.
 
 ## TODO
 
